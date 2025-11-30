@@ -1,15 +1,26 @@
-import { Outlet } from "react-router-dom/dist"
-import ScrollToTop from "../components/ScrollToTop"
-import { Navbar } from "../components/Navbar"
-import { Footer } from "../components/Footer"
+import React, { useEffect } from "react";
+import { Outlet } from "react-router-dom";
 
-// Base component that maintains the navbar and footer throughout the page and the scroll to top functionality.
 export const Layout = () => {
-    return (
-        <ScrollToTop>
-            <Navbar />
-                <Outlet />
-            <Footer />
-        </ScrollToTop>
-    )
-}
+
+  useEffect(() => {
+    // Crear la agenda al iniciar la app
+    fetch("https://playground.4geeks.com/contact/agendas/mi_agenda_test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({})
+    })
+      .then(res => {
+        if (!res.ok) throw Error("No se pudo crear la agenda");
+        return res.json();
+      })
+      .then(data => console.log("Agenda OK:", data))
+      .catch(err => console.error("Error creando agenda:", err));
+  }, []);
+
+  return (
+    <div className="container">
+      <Outlet />
+    </div>
+  );
+};
